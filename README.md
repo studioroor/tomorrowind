@@ -370,6 +370,8 @@ TEST_CONTENT=ambient_scout.omwscripts SHOTS="" tools/playtest.sh .playtest/scout
 tools/ambient_scout.py .playtest/scout   # the candidate cameras, and a map of where settlers walk
 tools/film_ambient.sh .playtest/amb      # a living colony along the road, from the chosen cameras
 tools/make_ambient.py .playtest/amb      # ... cut into seamless loops and stills (trailer/ambient)
+tools/film_opentw.sh .playtest/otf       # OpenTW: levelled plots, roads, the landscaping tool (docs/opentw.md)
+tools/make_opentw_film.py .playtest/otf  # ... cut with captions (--music a WAV from the studio)
 tools/make_banners.py <still.jpg>       # banner, social preview, square (art/)
 ```
 
