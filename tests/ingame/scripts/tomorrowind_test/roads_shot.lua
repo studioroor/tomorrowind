@@ -24,7 +24,11 @@ return {
         onUpdate = function(dt)
             t = t + dt
             once('tp', 1, function() dbg({ cmd = 'tp', pos = VILLAGE, lookAt = VILLAGE + v3(0, 100, 0) }) end)
-            once('found', 3, function() core.sendGlobalEvent('TMW_Found', { yaw = 0 }) end)
+            once('found', 3, function()
+                core.sendGlobalEvent('TMW_Found', { yaw = 0 })
+                dbg({ cmd = 'hour', hour = 10 }) -- sun in the south-east, behind the camera
+                core.sendGlobalEvent('RS_Clear')
+            end)
             once('b1', 6, function()
                 base = self.position
                 dbg({ cmd = 'quiet', on = true })
@@ -35,8 +39,9 @@ return {
             once('b3', 8, function() build('lumber', -2200, -1600, 250) end)
             once('b4', 9, function() build('smelter', 3000, -3300, 200) end)
             once('look', 11, function()
-                local target = base + v3(900, -1500, 0)
-                local eye = target + v3(-1800, -3600, 3600)
+                -- high above, looking north and steeply down over the whole town
+                local target = base + v3(400, -1400, 0)
+                local eye = target + v3(0, -1500, 6800)
                 local d = target - eye
                 camera.setMode(camera.MODE.Static)
                 camera.setStaticPosition(eye)

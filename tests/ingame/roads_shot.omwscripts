@@ -1,1 +1,2 @@
+GLOBAL: scripts/tomorrowind_test/roads_shot_global.lua
 PLAYER: scripts/tomorrowind_test/roads_shot.lua
