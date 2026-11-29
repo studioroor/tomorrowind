@@ -1,0 +1,2 @@
+GLOBAL: scripts/tomorrowind_test/opentw_scout_global.lua
+PLAYER: scripts/tomorrowind_test/opentw_scout.lua

@@ -101,6 +101,22 @@ your `openmw.cfg` loads Tomorrowind from somewhere else (a worktree, say).
 `opentw_shot.omwscripts` takes the comparison screenshot above; run it on
 both engines.
 
+## Filming
+
+```sh
+tools/film_opentw.sh .playtest/otf                 # on ../opentw's build (or OPENMW=...)
+tools/make_opentw_film.py .playtest/otf trailer/tomorrowind-opentw-16x9.mp4 --music music/out/<song>.wav
+```
+
+A 43-second film in three shots (`opentw_film.lua`): a house on a slope gets
+its levelled, paved plot and goes up; buildings appear around the town, each
+with its road; and the landscaping tool raises a hill and paints a cobbled path
+up it. Every frame is saved by the engine on a frame-locked clock, so the
+hitch after each edit doesn't show. The spots are open ground found by
+`opentw_scout.omwscripts`; the trees and rocks between a camera and its subject,
+and those on the hill's ground, are disabled for the shot (objects don't follow
+the land yet, see below).
+
 ## Known gaps (what a real version needs)
 
 - **World objects don't follow the land.** Trees, rocks and the plinths of
